@@ -1,0 +1,395 @@
+{
+ "to": "2026-12-31",
+ "rows": [
+  {
+   "key": "strawberry",
+   "index": 100.0,
+   "before": 3,
+   "change": -15
+  },
+  {
+   "key": "stollen",
+   "index": 99.6,
+   "before": 2,
+   "change": -50
+  },
+  {
+   "key": "vinchaud",
+   "index": 85.4,
+   "before": 4,
+   "change": 36
+  },
+  {
+   "key": "yogurtice",
+   "index": 59.3,
+   "before": 6,
+   "change": 2
+  },
+  {
+   "key": "bungeo",
+   "index": 46.6,
+   "before": 5,
+   "change": -22
+  },
+  {
+   "key": "icecream",
+   "index": 45.1,
+   "before": 7,
+   "change": -9
+  },
+  {
+   "key": "crepe",
+   "index": 36.2,
+   "before": 9,
+   "change": -6
+  },
+  {
+   "key": "sweetpotato",
+   "index": 35.6,
+   "before": 12,
+   "change": -2
+  },
+  {
+   "key": "hotteok",
+   "index": 35.6,
+   "before": 14,
+   "change": 4
+  },
+  {
+   "key": "cookies",
+   "index": 34.2,
+   "before": 8,
+   "change": -19
+  },
+  {
+   "key": "financier",
+   "index": 33.3,
+   "before": 11,
+   "change": -9
+  },
+  {
+   "key": "cheesecake",
+   "index": 33.3,
+   "before": 10,
+   "change": -11
+  },
+  {
+   "key": "frenchtoast",
+   "index": 33.1,
+   "before": 16,
+   "change": 8
+  },
+  {
+   "key": "patjuk",
+   "index": 32.5,
+   "before": 1,
+   "change": -91
+  },
+  {
+   "key": "steamedbun",
+   "index": 31.0,
+   "before": 13,
+   "change": -10
+  },
+  {
+   "key": "milktea",
+   "index": 30.9,
+   "before": 15,
+   "change": -4
+  },
+  {
+   "key": "eggtart",
+   "index": 25.0,
+   "before": 17,
+   "change": -8
+  },
+  {
+   "key": "macaron",
+   "index": 23.8,
+   "before": 18,
+   "change": -7
+  },
+  {
+   "key": "pancakes",
+   "index": 21.1,
+   "before": 23,
+   "change": 12
+  },
+  {
+   "key": "donut",
+   "index": 20.9,
+   "before": 19,
+   "change": 2
+  },
+  {
+   "key": "saltbread",
+   "index": 20.2,
+   "before": 20,
+   "change": 0
+  },
+  {
+   "key": "waffle",
+   "index": 19.8,
+   "before": 22,
+   "change": 1
+  },
+  {
+   "key": "bam",
+   "index": 18.8,
+   "before": 21,
+   "change": -4
+  },
+  {
+   "key": "deli",
+   "index": 17.7,
+   "before": 25,
+   "change": -2
+  },
+  {
+   "key": "mugwort",
+   "index": 15.2,
+   "before": 26,
+   "change": 1
+  },
+  {
+   "key": "chococake",
+   "index": 14.6,
+   "before": 24,
+   "change": -19
+  },
+  {
+   "key": "hotchoco",
+   "index": 14.2,
+   "before": 27,
+   "change": -2
+  },
+  {
+   "key": "yakgwa",
+   "index": 13.1,
+   "before": 29,
+   "change": 4
+  },
+  {
+   "key": "bingsu",
+   "index": 13.1,
+   "before": 28,
+   "change": -8
+  },
+  {
+   "key": "tanghulu",
+   "index": 10.5,
+   "before": 31,
+   "change": 1
+  },
+  {
+   "key": "gelato",
+   "index": 10.5,
+   "before": 33,
+   "change": 2
+  },
+  {
+   "key": "icedtea",
+   "index": 8.9,
+   "before": 32,
+   "change": -14
+  },
+  {
+   "key": "rollcake",
+   "index": 8.2,
+   "before": 30,
+   "change": -28
+  },
+  {
+   "key": "tiramisu",
+   "index": 8.1,
+   "before": 34,
+   "change": -16
+  },
+  {
+   "key": "greentea",
+   "index": 8.1,
+   "before": 35,
+   "change": -6
+  },
+  {
+   "key": "misugaru",
+   "index": 7.6,
+   "before": 36,
+   "change": -7
+  },
+  {
+   "key": "pudding",
+   "index": 7.5,
+   "before": 39,
+   "change": 3
+  },
+  {
+   "key": "eggbread",
+   "index": 6.4,
+   "before": 40,
+   "change": -11
+  },
+  {
+   "key": "dubai",
+   "index": 6.4,
+   "before": 38,
+   "change": -14
+  },
+  {
+   "key": "applepie",
+   "index": 6.4,
+   "before": 37,
+   "change": -21
+  },
+  {
+   "key": "ade",
+   "index": 6.0,
+   "before": 41,
+   "change": -3
+  },
+  {
+   "key": "affogato",
+   "index": 5.9,
+   "before": 42,
+   "change": 5
+  },
+  {
+   "key": "croffle",
+   "index": 5.2,
+   "before": 43,
+   "change": -2
+  },
+  {
+   "key": "sorbet",
+   "index": 4.9,
+   "before": 47,
+   "change": 9
+  },
+  {
+   "key": "mogwa",
+   "index": 4.5,
+   "before": 45,
+   "change": -7
+  },
+  {
+   "key": "carrotcake",
+   "index": 4.0,
+   "before": 44,
+   "change": -19
+  },
+  {
+   "key": "smoothie",
+   "index": 4.0,
+   "before": 46,
+   "change": -12
+  },
+  {
+   "key": "lemoncake",
+   "index": 3.2,
+   "before": 49,
+   "change": -6
+  },
+  {
+   "key": "mango",
+   "index": 3.1,
+   "before": 48,
+   "change": -30
+  },
+  {
+   "key": "berrycake",
+   "index": 1.7,
+   "before": 50,
+   "change": -25
+  },
+  {
+   "key": "corn",
+   "index": 1.5,
+   "before": 52,
+   "change": 15
+  },
+  {
+   "key": "gyul",
+   "index": 1.4,
+   "before": 51,
+   "change": -30
+  },
+  {
+   "key": "watermelon",
+   "index": 1.4,
+   "before": 54,
+   "change": 8
+  },
+  {
+   "key": "cherrycake",
+   "index": 1.3,
+   "before": 55,
+   "change": 1
+  },
+  {
+   "key": "hwachae",
+   "index": 1.2,
+   "before": 56,
+   "change": 6
+  },
+  {
+   "key": "hobak",
+   "index": 1.0,
+   "before": 53,
+   "change": -23
+  },
+  {
+   "key": "fig",
+   "index": 0.7,
+   "before": 57,
+   "change": -32
+  },
+  {
+   "key": "peach",
+   "index": 0.3,
+   "before": 58,
+   "change": -10
+  },
+  {
+   "key": "grapes",
+   "index": 0.3,
+   "before": 59,
+   "change": -21
+  },
+  {
+   "key": "sanddalgi",
+   "index": 0.2,
+   "before": 62,
+   "change": 14
+  },
+  {
+   "key": "choux",
+   "index": 0.2,
+   "before": 60,
+   "change": -39
+  },
+  {
+   "key": "odi",
+   "index": 0.2,
+   "before": 61,
+   "change": -20
+  },
+  {
+   "key": "melon",
+   "index": 0.1,
+   "before": 63,
+   "change": -35
+  },
+  {
+   "key": "aengdu",
+   "index": 0.0,
+   "before": 65,
+   "change": 160
+  },
+  {
+   "key": "blossom",
+   "index": 0.0,
+   "before": 64,
+   "change": -100
+  }
+ ]
+}

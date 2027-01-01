@@ -1,0 +1,97 @@
+# Refreshes the dessert ranking every morning and publishes docs/ to GitHub Pages.
+# A push publishes again with the last ranking, so it does not use up the monthly NAVER calls.
+# Once a week it also reads the newest answers from GenRank.com and rebuilds the shop list.
+# Needs three repository secrets: NAVER_ID, NAVER_SECRET and GENRANK_KEY.
+name: daily
+on:
+  schedule:
+    - cron: "20 22 * * *"  # 07:20 in Korea
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Start from the last ranking
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/rank.json
+            data/fads.json
+          key: rank-${{ hashFiles('src/desserts.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: rank-${{ hashFiles('src/desserts.py') }}-
+      - name: Get yesterday's ranking
+        id: rank
+        if: github.event_name != 'push'
+        continue-on-error: true  # keep the last ranking, with its date, if Naver does not answer
+        env:
+          NAVER_ID: ${{ secrets.NAVER_ID }}
+          NAVER_SECRET: ${{ secrets.NAVER_SECRET }}
+        run: test -n "$NAVER_ID" && python src/trends.py rank
+      - if: steps.rank.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/rank.json
+            data/fads.json
+          key: rank-${{ hashFiles('src/desserts.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Use this week's shop list if it is already made
+        id: shops
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/shops.json
+            data/reviews.json
+          key: shops-${{ steps.week.outputs.week }}-${{ hashFiles('src/genrank.py', 'src/shops.py', 'src/reviews.py') }}
+      - name: Take the answers of earlier weeks, so only the new week is asked for
+        if: steps.shops.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/genrank-data
+          key: answers-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: answers-
+      - name: Get the answers from GenRank.com and pick out the shops
+        id: answers
+        if: steps.shops.outputs.cache-hit != 'true'
+        continue-on-error: true  # keep the last shop list, with its weeks, if GenRank.com does not answer
+        env:
+          GENRANK_KEY: ${{ secrets.GENRANK_KEY }}
+        run: |
+          export GENRANK_DATA="$HOME/genrank-data"
+          test -n "$GENRANK_KEY" && python src/genrank.py && python src/shops.py && python src/reviews.py
+      - if: steps.answers.outcome != 'skipped'
+        continue-on-error: true  # nothing to keep when no answer arrived
+        uses: actions/cache/save@v4
+        with:
+          path: ~/genrank-data
+          key: answers-${{ github.run_id }}-${{ github.run_attempt }}
+      - if: steps.answers.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/shops.json
+            data/reviews.json
+          key: ${{ steps.shops.outputs.cache-primary-key }}
+      - run: python src/build.py "${{ steps.pages.outputs.base_url }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
